@@ -8,25 +8,30 @@
 :root{color-scheme:dark}
 body{background:#000;color:#ddd;font-family:system-ui,sans-serif;max-width:860px;margin:auto;padding:16px}
 iframe{width:100%;height:80vh;border:0;background:#000;margin-top:12px}
+.botao{display:inline-block;position:relative;background:transparent;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;vertical-align:middle}
+.botao img{display:block;height:48px}
+.botao input{position:absolute;opacity:0;width:1px;height:1px}
+.botao:hover,.botao:focus-within{filter:brightness(1.3)}
+.botao:focus-within,.botao:focus-visible{outline:2px solid #6cf}
+#controles{display:block;max-width:100%;margin:12px auto}
 </style>
 </head>
 <body>
 <h1>Outbound no navegador</h1>
 <p>Escolha o zip com o jogo já extraído (<code>Outbound.exe</code> na raiz). Ele fica só no seu navegador.</p>
+<label class="botao">
 <input type="file" id="zip" accept=".zip">
+<img src="img/escolher.png" alt="Escolher zip" onerror="this.replaceWith(this.alt)">
+</label>
 <label>Versão <select id="build"><option value="st-jit">rápida (JIT)</option><option value="st">compatível</option></select></label>
-<button id="full">Tela cheia</button>
-<label><input type="checkbox" id="comandos"> Mostrar comandos do emulador</label>
+<button id="full" class="botao"><img src="img/telacheia.png" alt="Tela cheia" onerror="this.replaceWith(this.alt)"></button>
 <p>
 <label>Volume geral <input type="range" id="vol" min="0" max="100" value="80"></label>
-<label>Música <select id="faixa" disabled><option value="-1">desligada</option></select></label>
 <label>Volume da música <input type="range" id="volm" min="0" max="100" value="50"></label>
 </p>
-<details open><summary>Controles</summary>
-<p><kbd>Setas</kbd> mover · <kbd>Ctrl</kbd> atirar · <kbd>1</kbd> canhão automático · <kbd>2</kbd> míssil guiado · <kbd>3</kbd> canhão de pulso · <kbd>M</kbd> radar · <kbd>Esc</kbd> sair do jogo · Mouse: menus e escolha de fase</p>
-</details>
 <p id="status" role="status"></p>
 <iframe id="tela" title="Jogo" allow="fullscreen; autoplay"></iframe>
+<img id="controles" src="img/controles.png" alt="Controles: setas movem, Ctrl atira, 1, 2 e 3 trocam de arma, M abre o radar, Esc sai" onerror="this.replaceWith(this.alt)">
 <script src="app.js"></script>
 </body>
 </html>

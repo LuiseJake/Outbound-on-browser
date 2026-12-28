@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outbound no navegador</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;max-width:860px;margin:auto;padding:16px}
+iframe{width:100%;height:80vh;border:1px solid gray;margin-top:12px}
+</style>
+</head>
+<body>
+<h1>Outbound no navegador</h1>
+<p>Escolha o zip com o jogo já extraído (<code>Outbound.exe</code> na raiz). Ele fica só no seu navegador.</p>
+<input type="file" id="zip" accept=".zip">
+<label>Versão <select id="build"><option value="st-jit">rápida (JIT)</option><option value="st">compatível</option></select></label>
+<button id="full">Tela cheia</button>
+<p id="status" role="status"></p>
+<iframe id="tela" title="Jogo" allow="fullscreen; autoplay"></iframe>
+<script src="app.js"></script>
+</body>
+</html>

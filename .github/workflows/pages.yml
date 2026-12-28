@@ -1,0 +1,32 @@
+name: Publicar no GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar o Boxedwine e montar o site
+        run: |
+          curl -fL -o web.zip https://github.com/danoon2/Boxedwine/releases/download/26.1.1/Boxedwine-26R2-Web.zip
+          unzip -q web.zip
+          W=$(echo Boxedwine-26R2-Web-*)
+          mkdir -p _site/data
+          cp index.html app.js sw.js _site/
+          cp -r "$W/www/st" "$W/www/st-jit" _site/
+          cp "$W/www/data/TinyCore15Wine11.0-web.zip" _site/data/
+          cp -r "$W/licenses" _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
